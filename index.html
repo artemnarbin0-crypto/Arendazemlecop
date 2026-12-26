@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аренда спецтехники и эвакуатор в Гродно и районе | АрендаЗемлекоп</title>
+<meta name="description" content="Мини-экскаваторы, мини-погрузчик, кран-манипулятор, грузовик с гидробортом и эвакуатор 24/7 в Гродно и Гродненском районе. Тел. +375 (29) 505-04-99.">
+<meta name="theme-color" content="#1E2022">
+<style>
+:root{--dark:#1E2022;--dark2:#2b2e31;--light:#F8F9FA;--accent:#F59E0B;--accent2:#d98a04;--text:#23262a;--muted:#5c636a;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border:2px solid transparent;border-radius:8px;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn-accent{background:var(--accent);color:#111}
+.btn-accent:hover{background:var(--accent2)}
+.btn-outline{border-color:#fff;color:#fff;background:transparent}
+.btn-outline:hover{background:#fff;color:#111}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;border-bottom:3px solid var(--accent)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.logo{font-size:21px;font-weight:900;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{text-decoration:none;font-size:16px;font-weight:600}
+nav a:hover{color:var(--accent)}
+.head-contacts{display:flex;align-items:center;gap:14px}
+.head-phone{font-weight:800;text-decoration:none;white-space:nowrap}
+.head-contacts .btn{min-height:42px;padding:8px 16px;font-size:15px}
+.burger{display:none;background:none;border:1px solid #666;border-radius:8px;color:#fff;font-size:24px;width:46px;height:44px;cursor:pointer}
+
+/* Первый экран */
+.hero{position:relative;display:flex;align-items:center;min-height:82vh;min-height:82svh;color:#fff;background:var(--dark);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,16,18,.9),rgba(15,16,18,.6))}
+.hero .container{position:relative;z-index:1;padding-top:56px;padding-bottom:56px}
+.hero h1{max-width:780px;font-size:clamp(32px,6vw,58px);line-height:1.12;font-weight:900;margin-bottom:20px}
+.hero p{max-width:640px;font-size:clamp(18px,2.3vw,22px);margin-bottom:30px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Секции */
+section{padding:68px 0}
+.bg-light{background:var(--light)}
+.bg-dark{background:var(--dark);color:#fff}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.2;font-weight:900;text-align:center;margin-bottom:38px}
+h2::after{content:"";display:block;width:70px;height:5px;margin:14px auto 0;background:var(--accent)}
+
+/* Техника */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e6e8;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.photo{position:relative;aspect-ratio:4/3;background:#d9dcdf}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;text-align:center;padding:16px}
+.badge{position:absolute;top:12px;left:12px;padding:6px 14px;border-radius:30px;background:#c81e1e;color:#fff;font-size:14px;font-weight:800;text-transform:uppercase}
+.card-body{display:flex;flex:1;flex-direction:column;padding:22px}
+.card h3{font-size:22px;line-height:1.25;margin-bottom:12px}
+.specs{list-style:none;margin-bottom:18px}
+.specs li{padding:7px 0;border-bottom:1px dashed #d5d9dc}
+.desc{margin-bottom:18px}
+.prices{margin-top:auto;margin-bottom:16px;padding:14px;border-radius:8px;background:var(--dark);color:#fff}
+.prices strong{color:var(--accent);font-size:20px;white-space:nowrap}
+.prices p+p{margin-top:6px}
+.card .btn{width:100%}
+
+/* Работы и преимущества */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.work{background:#fff;border-left:5px solid var(--accent);border-radius:8px;padding:24px;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.work span,.adv span{display:block;font-size:34px;margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.gallery button{padding:0;border:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:1;background:#d9dcdf;cursor:zoom-in}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery button:hover img{transform:scale(1.05)}
+.center{text-align:center}
+.advs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.adv{padding:24px;border:1px solid #44494e;border-radius:var(--radius);background:var(--dark2);text-align:center;font-weight:700;font-size:18px}
+
+/* Подвал */
+footer{background:#141516;color:#d7dadd;padding:48px 0 28px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+footer h3{color:#fff;margin-bottom:10px}
+footer .big-phone{display:inline-block;color:var(--accent);font-size:24px;font-weight:900;text-decoration:none;margin-bottom:8px}
+.messengers{display:flex;flex-wrap:wrap;gap:10px}
+.tg{background:#1d86c4;color:#fff}
+.vb{background:#665CAC;color:#fff}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid #333;font-size:14px;text-align:center}
+
+.float{position:fixed;right:22px;bottom:22px;z-index:40;width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);font-size:28px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.mobile-call{display:none}
+
+/* Окна */
+dialog{margin:auto;border:0;border-radius:var(--radius);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+.order{width:min(94vw,440px);max-height:92vh;padding:26px 22px;overflow:auto}
+.order h3{font-size:24px;margin-bottom:6px;padding-right:40px}
+.order label{display:block;margin-top:14px;font-weight:700;font-size:15px}
+.order input,.order select{width:100%;min-height:50px;margin-top:5px;padding:10px 12px;border:1px solid #b9bfc4;border-radius:8px;font:inherit;background:#fff;color:var(--text)}
+.order .btn{width:100%;margin-top:18px}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.note a{font-weight:700}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#eceef0;color:#111;font-size:26px;line-height:1;cursor:pointer}
+.viewer{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:transparent}
+.viewer[open]{display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:94vw;max-height:80vh;border-radius:8px}
+.viewer .close{position:fixed;top:14px;right:14px}
+.arrow{position:fixed;bottom:24px;width:64px;height:52px;border:0;border-radius:8px;background:var(--accent);color:#111;font-size:28px;cursor:pointer}
+.prev{left:calc(50% - 76px)}
+.next{left:calc(50% + 12px)}
+
+@media (max-width:1100px){
+  .burger{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);border-bottom:3px solid var(--accent)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:15px 20px;font-size:18px;border-top:1px solid #333}
+  .head-contacts{margin-left:auto}
+}
+@media (max-width:860px){
+  .gallery,.advs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  body{padding-bottom:78px}
+  .head-contacts .btn,.float{display:none}
+  .head-phone{font-size:14px}
+  .logo{font-size:17px}
+  .head{gap:8px}
+  section{padding:50px 0}
+  .actions .btn{width:100%}
+  .mobile-call{display:flex;position:fixed;z-index:40;left:10px;right:10px;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:58px;font-size:19px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+}
+@media (max-width:370px){
+  .head-phone{font-size:0}
+  .head-phone::before{content:"📞";font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container head">
+    <!-- Место под логотип: можно заменить текст на <img src="logo.png" alt="АрендаЗемлекоп" height="44"> -->
+    <a href="#home" class="logo">Аренда<span>Землекоп</span></a>
+    <nav id="nav" aria-label="Главное меню">
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#fleet">Техника и цены</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="head-contacts">
+      <a class="head-phone" href="tel:+375295050499" aria-label="Позвонить +375 (29) 505-04-99">+375 (29) 505-04-99</a>
+      <button type="button" class="btn btn-accent" data-order="">Заказать звонок</button>
+    </div>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <img class="hero-img" src="IMG_2854.jpeg" alt="Спецтехника на объекте" fetchpriority="high">
+    <div class="container">
+      <h1>Аренда спецтехники и эвакуатор в Гродно и районе</h1>
+      <p>Мини-экскаваторы, мини-погрузчик, кран-манипулятор, грузовик с гидробортом и круглосуточная эвакуация. Подача точно в срок.</p>
+      <div class="actions">
+        <a href="#fleet" class="btn btn-accent">Посмотреть технику и цены</a>
+        <a href="tel:+375295050499" class="btn btn-outline">Позвонить сейчас</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="fleet" class="bg-light">
+    <div class="container">
+      <h2>Наш автопарк и цены</h2>
+      <div class="cards">
+
+        <article class="card">
+          <div class="photo"><img src="IMG_2870.jpeg" alt="Мини-экскаватор" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Мини-экскаваторы (IHI, CAT, SANY)</h3>
+            <ul class="specs">
+              <li>Резиновые гусеницы</li>
+              <li>Глубина копки: до 3,5 м</li>
+              <li>Высота выгрузки: до 4 м</li>
+              <li>Ковши: 26, 30, 40, 60, 80, 100, 130 см</li>
+            </ul>
+            <div class="prices">
+              <p>Минимальный заказ: <strong>от 280 BYN</strong><br>(3 часа работы + доставка)</p>
+              <p>1 час работы: <strong>от 70 BYN</strong></p>
+              <p>Доставка по Гродно: <strong>от 70 BYN</strong></p>
+            </div>
+            <button type="button" class="btn btn-accent" data-order="Мини-экскаватор">Заказать</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <!-- Когда будет фото, замените блок на: <div class="photo"><img src="ИМЯ.jpeg" alt="Мини-погрузчик" loading="lazy"></div> -->
+          <div class="photo empty">Мини-погрузчик<br>фото скоро появится</div>
+          <div class="card-body">
+            <h3>Мини-погрузчик</h3>
+            <p class="desc">Погрузка, перемещение материалов, планировка и уборка территории. Характеристики уточняйте по телефону.</p>
+            <div class="prices">
+              <p>Стоимость: <strong>по запросу</strong></p>
+            </div>
+            <button type="button" class="btn btn-accent" data-order="Мини-погрузчик">Заказать</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="IMG_2935.jpeg" alt="Кран-манипулятор" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Кран-манипулятор</h3>
+            <ul class="specs">
+              <li>Грузоподъёмность кузова: 8 т</li>
+              <li>Размер кузова: 6,5 × 2,45 м</li>
+              <li>Грузоподъёмность стрелы: до 4 т (на макс. вылете 1,3 т)</li>
+              <li>Высота подъёма: до 7 м</li>
+              <li>Рабочий радиус: до 7 м</li>
+            </ul>
+            <div class="prices">
+              <p>По городу: <strong>от 200 BYN</strong><br>(мин. заказ, 2 часа)</p>
+              <p>Далее: <strong>70 BYN/час</strong></p>
+              <p>За городом: мин. заказ + <strong>от 3 BYN/км</strong></p>
+            </div>
+            <button type="button" class="btn btn-accent" data-order="Кран-манипулятор">Заказать</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="IMG_2932.jpeg" alt="Грузовик с гидробортом и манипулятором" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Грузовик с гидробортом и манипулятором</h3>
+            <ul class="specs">
+              <li>Максимальная масса грузовика: 5 т</li>
+              <li>Гидроборт: до 2,5 т</li>
+              <li>Кран-манипулятор: до 800 кг</li>
+              <li>Многофункциональная перевозка и погрузка</li>
+            </ul>
+            <div class="prices">
+              <p>Стоимость: <strong>по запросу</strong></p>
+            </div>
+            <button type="button" class="btn btn-accent" data-order="Грузовик с гидробортом и манипулятором">Заказать</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo">
+            <img src="IMG_2871.jpeg" alt="Эвакуатор в Гродно" loading="lazy">
+            <span class="badge">Круглосуточно</span>
+          </div>
+          <div class="card-body">
+            <h3>Эвакуатор 24/7</h3>
+            <p class="desc">Срочный вызов эвакуатора круглосуточно. Профессиональная помощь в сложной дорожной ситуации. Перевозим легковые авто, внедорожники, мотоциклы и коммерческий транспорт после ДТП или при серьёзных поломках.</p>
+            <div class="prices">
+              <p>Стоимость: <strong>по запросу</strong></p>
+            </div>
+            <a href="tel:+375295050499" class="btn btn-accent">Вызвать срочно</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Основные виды работ</h2>
+      <div class="works">
+        <div class="work"><span aria-hidden="true">⛏️</span>Копка траншей и фундаментов (ковши от 26 до 130 см)</div>
+        <div class="work"><span aria-hidden="true">🚜</span>Планировка участков, очистка территории и уборка снега</div>
+        <div class="work"><span aria-hidden="true">🏗️</span>Погрузка, разгрузка и перевозка стройматериалов манипулятором и гидробортом</div>
+        <div class="work"><span aria-hidden="true">🚚</span>Перевозка грузов до 8 тонн по Гродно и области</div>
+        <div class="work"><span aria-hidden="true">🆘</span>Круглосуточная эвакуация авто, мото и коммерческого транспорта</div>
+        <div class="work"><span aria-hidden="true">🌿</span>Работа в стеснённых условиях (резиновые гусеницы не портят плитку и газон)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="bg-light">
+    <div class="container">
+      <h2>Техника в работе</h2>
+      <div class="gallery">
+        <button type="button" aria-label="Открыть фото 1"><img src="IMG_2877.jpeg" alt="Техника в работе, фото 1" loading="lazy"></button>
+        <button type="button" aria-label="Открыть фото 2"><img src="IMG_2868.jpeg" alt="Техника в работе, фото 2" loading="lazy"></button>
+        <button type="button" aria-label="Открыть фото 3"><img src="IMG_2855.jpeg" alt="Техника в работе, фото 3" loading="lazy"></button>
+        <button type="button" aria-label="Открыть фото 4"><img src="IMG_2873.jpeg" alt="Техника в работе, фото 4" loading="lazy"></button>
+      </div>
+      <div class="center"><a href="gallery.html" class="btn btn-accent">Смотреть все фото</a></div>
+    </div>
+  </section>
+
+  <section class="bg-dark">
+    <div class="container">
+      <h2>Почему выбирают нас</h2>
+      <div class="advs">
+        <div class="adv"><span aria-hidden="true">📅</span>Работаем без выходных</div>
+        <div class="adv"><span aria-hidden="true">🕐</span>Эвакуатор 24/7</div>
+        <div class="adv"><span aria-hidden="true">🛡️</span>Техника на резиновых гусеницах</div>
+        <div class="adv"><span aria-hidden="true">💳</span>Наличный и безналичный расчёт</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h3>Контакты</h3>
+        <a class="big-phone" href="tel:+375295050499">+375 (29) 505-04-99</a>
+        <p>Гродно и Гродненский район</p>
+      </div>
+      <div>
+        <h3>Режим работы</h3>
+        <p>Спецтехника: без выходных</p>
+        <p>Эвакуатор: круглосуточно, 24/7</p>
+      </div>
+      <div>
+        <h3>Напишите нам</h3>
+        <div class="messengers">
+          <a class="btn tg" href="https://t.me/matsey1986" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn vb" href="viber://chat?number=%2B375295050499">Viber</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> АрендаЗемлекоп</p>
+  </div>
+</footer>
+
+<a class="float" href="tel:+375295050499" aria-label="Позвонить">📞</a>
+<a class="btn btn-accent mobile-call" href="tel:+375295050499">📞 Позвонить</a>
+
+<dialog id="orderDialog" class="order" aria-labelledby="orderTitle">
+  <button type="button" class="close" aria-label="Закрыть">×</button>
+  <h3 id="orderTitle">Оставить заявку</h3>
+  <form id="orderForm">
+    <label for="name">Имя</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+    <label for="phone">Телефон</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required>
+    <label for="machine">Техника</label>
+    <select id="machine" name="machine" required>
+      <option value="">Выберите технику</option>
+      <option>Мини-экскаватор</option>
+      <option>Мини-погрузчик</option>
+      <option>Кран-манипулятор</option>
+      <option>Грузовик с гидробортом и манипулятором</option>
+      <option>Эвакуатор 24/7</option>
+    </select>
+    <button type="submit" class="btn btn-accent">Отправить в Telegram</button>
+    <p class="note">Откроется Telegram с готовым текстом. Нажмите там «Отправить».</p>
+    <p class="note" id="status" role="status"></p>
+    <p class="note">Нет Telegram? Позвоните: <a href="tel:+375295050499">+375 (29) 505-04-99</a></p>
+  </form>
+</dialog>
+
+<dialog id="viewer" class="viewer" aria-label="Просмотр фото">
+  <button type="button" class="close" aria-label="Закрыть">×</button>
+  <img id="viewerImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <button type="button" class="arrow prev" aria-label="Предыдущее фото">‹</button>
+  <button type="button" class="arrow next" aria-label="Следующее фото">›</button>
+</dialog>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+
+  /* Заявка */
+  var orderDialog = document.getElementById('orderDialog');
+  var form = document.getElementById('orderForm');
+  var statusEl = document.getElementById('status');
+  document.querySelectorAll('[data-order]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      form.elements.machine.value = btn.dataset.order;
+      statusEl.textContent = '';
+      orderDialog.showModal();
+    });
+  });
+  var phone = document.getElementById('phone');
+  phone.addEventListener('input', function () { phone.setCustomValidity(''); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (phone.value.replace(/\D/g, '').length < 9) {
+      phone.setCustomValidity('Введите номер телефона полностью');
+      phone.reportValidity();
+      return;
+    }
+    var text = 'Заявка с сайта\nИмя: ' + form.elements.name.value.trim() +
+      '\nТелефон: ' + phone.value.trim() +
+      '\nТехника: ' + form.elements.machine.value;
+    var url = 'https://t.me/matsey1986?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+    statusEl.textContent = 'Если Telegram не открылся, ';
+    var link = document.createElement('a');
+    link.href = url;
+    link.textContent = 'нажмите здесь';
+    statusEl.appendChild(link);
+  });
+
+  /* Галерея */
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
+  var current = 0;
+  function show(i) {
+    current = (i + thumbs.length) % thumbs.length;
+    var img = thumbs[current].querySelector('img');
+    viewerImg.src = img.getAttribute('src');
+    viewerImg.alt = img.alt;
+  }
+  thumbs.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { show(i); viewer.showModal(); });
+  });
+  viewer.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+  viewer.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  /* Закрытие окон: крестик или клик по фону */
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.querySelector('.close').addEventListener('click', function () { d.close(); });
+    var downOutside = false;
+    function outside(e) {
+      if (e.target !== d) return false;
+      if (d === viewer) return true;
+      var r = d.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    }
+    d.addEventListener('pointerdown', function (e) { downOutside = outside(e); });
+    d.addEventListener('click', function (e) { if (downOutside && outside(e)) d.close(); });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
