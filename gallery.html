@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наши работы — АрендаЗемлекоп, Гродно</title>
+<meta name="description" content="Фото работ: мини-экскаваторы, мини-погрузчик, кран-манипулятор и эвакуатор в Гродно и Гродненском районе.">
+<style>
+  /* ===== Цвета и шрифт (должны совпадать с index.html) ===== */
+  :root{
+    --graphite:#1E2022;
+    --light:#F8F9FA;
+    --accent:#F59E0B;
+    --accent-dark:#D97706;
+    --muted:#5F6368;
+    --white:#fff;
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--light);color:var(--graphite);line-height:1.5}
+  body.no-scroll{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* ===== Кнопки ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:10px;border:2px solid var(--accent);font:700 1rem var(--font);cursor:pointer;transition:background .2s,color .2s}
+  .btn-primary{background:var(--accent);color:var(--graphite)}
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn-outline{color:var(--white)}
+  .btn-outline:hover{background:var(--accent);color:var(--graphite)}
+
+  /* ===== HEADER ===== */
+  .header{position:sticky;top:0;z-index:100;background:var(--graphite);color:var(--white)}
+  .header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:12px;padding-bottom:12px}
+  .logo{font-weight:800;font-size:1.25rem}
+  .logo span{color:var(--accent)}
+  .nav{display:flex;gap:20px}
+  .nav a{padding:6px 0;font-weight:600;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--accent)}
+  .nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .header-phone{display:none;font-weight:700;color:var(--accent)}
+  @media (min-width:768px){.header-phone{display:block}}
+
+  /* ===== Заголовок и фильтры ===== */
+  .intro{text-align:center;padding-top:40px;padding-bottom:24px}
+  .intro h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.2;margin-bottom:12px}
+  .intro p{color:var(--muted);max-width:620px;margin:0 auto}
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
+  .filter{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--graphite);background:transparent;color:var(--graphite);font:600 .95rem var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+  .filter.active{background:var(--accent);border-color:var(--accent)}
+
+  /* ===== Сетка: 1 → 2 → 3 → 4 колонки ===== */
+  .gallery{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:48px}
+  @media (min-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:992px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:1200px){.gallery{grid-template-columns:repeat(4,1fr)}}
+
+  .card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:opacity .25s,transform .25s}
+  .card.fade{opacity:0;transform:scale(.95)}
+  .card.hidden{display:none}
+  .card button{display:block;width:100%;border:0;padding:0;background:#ddd;cursor:zoom-in;overflow:hidden}
+  .card button:focus-visible{outline-offset:-3px}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+  .card button:hover img{transform:scale(1.04)}
+  .card figcaption{padding:12px 14px;font-weight:600;font-size:.95rem}
+
+  /* ===== CTA ===== */
+  .cta{background:var(--graphite);color:var(--white);text-align:center;padding:48px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .cta h2{font-size:clamp(1.4rem,4vw,2rem);margin-bottom:24px}
+  .cta-buttons{display:flex;flex-direction:column;gap:12px}
+  @media (min-width:600px){.cta-buttons{flex-direction:row;justify-content:center}}
+
+  /* ===== FOOTER ===== */
+  .footer{background:var(--graphite);color:#B8BCC2;text-align:center;padding:28px 0;font-size:.9rem}
+  .footer strong{color:var(--white)}
+  .footer a{color:var(--accent);font-weight:600}
+
+  /* ===== Лайтбокс ===== */
+  .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:rgba(0,0,0,.95);color:var(--white)}
+  .lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .lightbox img{max-width:94%;max-height:78vh;max-height:78dvh;object-fit:contain}
+  .lightbox p{padding:12px 16px 0;text-align:center}
+  .lightbox small{color:#B8BCC2;margin-top:4px}
+  .lb-btn{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(30,32,34,.8);color:var(--white);font-size:28px;line-height:1;cursor:pointer}
+  .lb-btn:hover{background:var(--accent);color:var(--graphite)}
+  .lb-close{top:12px;right:12px}
+  .lb-prev{left:8px;top:50%;margin-top:-24px}
+  .lb-next{right:8px;top:50%;margin-top:-24px}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <a class="logo" href="index.html">Аренда<span>Землекоп</span></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="gallery.html" class="active" aria-current="page">Наши работы</a>
+    </nav>
+    <a class="header-phone" href="tel:+375295050499">+375 (29) 505-04-99</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Наши работы в Гродно и районе</h1>
+    <p>Опыт земляных работ, доставки и эвакуации: выполняем задачи аккуратно и бережно к вашему участку и технике.</p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Фильтр работ">
+    <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все работы</button>
+    <button type="button" class="filter" data-filter="excavator" aria-pressed="false">Мини-экскаваторы</button>
+    <button type="button" class="filter" data-filter="loader" aria-pressed="false">Мини-погрузчик</button>
+    <button type="button" class="filter" data-filter="crane" aria-pressed="false">Кран-манипулятор</button>
+    <button type="button" class="filter" data-filter="tow" aria-pressed="false">Эвакуатор</button>
+  </div>
+
+  <!--
+    КАК ДОБАВИТЬ ФОТО:
+    1. Скопируйте один блок <figure class="card">...</figure>.
+    2. Вставьте его перед закрывающим </section> галереи.
+    3. Замените имя файла в src (IMG_ заглавными, .jpeg строчными), alt и подпись.
+    4. Укажите категорию в data-category:
+       excavator = мини-экскаваторы
+       loader    = мини-погрузчик
+       crane     = кран-манипулятор
+       tow       = эвакуатор
+    Отсутствуют в папке: IMG_2844, IMG_2895, IMG_2936, IMG_2958, IMG_3000.
+  -->
+  <section class="gallery" id="gallery">
+
+    <!-- ===== МИНИ-ЭКСКАВАТОРЫ ===== -->
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2892.jpeg" alt="Копка траншеи под фундамент, Гродно" loading="lazy"></button>
+      <figcaption>Копка траншеи под фундамент, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2883.jpeg" alt="Копка траншеи под фундамент, Гродно" loading="lazy"></button>
+      <figcaption>Копка траншеи под фундамент, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2919.jpeg" alt="Траншея под водопровод, Гродненский район" loading="lazy"></button>
+      <figcaption>Траншея под водопровод, Гродненский район</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2914.jpeg" alt="Траншея под водопровод, Гродненский район" loading="lazy"></button>
+      <figcaption>Траншея под водопровод, Гродненский район</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2999.jpeg" alt="Котлован под септик на частном участке" loading="lazy"></button>
+      <figcaption>Котлован под септик на частном участке</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2991.jpeg" alt="Котлован под септик на частном участке" loading="lazy"></button>
+      <figcaption>Котлован под септик на частном участке</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_3001.jpeg" alt="Котлован под септик на частном участке" loading="lazy"></button>
+      <figcaption>Котлован под септик на частном участке</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2910.jpeg" alt="Траншея под электрокабель, Гродно" loading="lazy"></button>
+      <figcaption>Траншея под электрокабель, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2945.jpeg" alt="Устройство дренажной траншеи на участке" loading="lazy"></button>
+      <figcaption>Устройство дренажной траншеи на участке</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2946.jpeg" alt="Устройство дренажной траншеи на участке" loading="lazy"></button>
+      <figcaption>Устройство дренажной траншеи на участке</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2951.jpeg" alt="Корчевание пней и расчистка участка" loading="lazy"></button>
+      <figcaption>Корчевание пней и расчистка участка</figcaption>
+    </figure>
+    <figure class="card" data-category="excavator">
+      <button type="button"><img src="IMG_2950.jpeg" alt="Корчевание пней и расчистка участка" loading="lazy"></button>
+      <figcaption>Корчевание пней и расчистка участка</figcaption>
+    </figure>
+
+    <!-- ===== МИНИ-ПОГРУЗЧИК ===== -->
+    <figure class="card" data-category="loader">
+      <button type="button"><img src="IMG_2927.jpeg" alt="Планировка участка мини-погрузчиком" loading="lazy"></button>
+      <figcaption>Планировка участка мини-погрузчиком</figcaption>
+    </figure>
+    <figure class="card" data-category="loader">
+      <button type="button"><img src="IMG_2925.jpeg" alt="Разравнивание грунта под газон, Гродно" loading="lazy"></button>
+      <figcaption>Разравнивание грунта под газон, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="loader">
+      <button type="button"><img src="IMG_2941.jpeg" alt="Уборка строительного мусора с площадки" loading="lazy"></button>
+      <figcaption>Уборка строительного мусора с площадки</figcaption>
+    </figure>
+    <figure class="card" data-category="loader">
+      <button type="button"><img src="IMG_2905.jpeg" alt="Обратная засыпка после земляных работ" loading="lazy"></button>
+      <figcaption>Обратная засыпка после земляных работ</figcaption>
+    </figure>
+
+    <!-- ===== КРАН-МАНИПУЛЯТОР ===== -->
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2932.jpeg" alt="Доставка стройматериалов манипулятором" loading="lazy"></button>
+      <figcaption>Доставка стройматериалов манипулятором</figcaption>
+    </figure>
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2846.jpeg" alt="Разгрузка блоков, Гродно" loading="lazy"></button>
+      <figcaption>Разгрузка блоков, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2857.jpeg" alt="Установка бетонных колец" loading="lazy"></button>
+      <figcaption>Установка бетонных колец</figcaption>
+    </figure>
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2998.jpeg" alt="Установка бетонных колец" loading="lazy"></button>
+      <figcaption>Установка бетонных колец</figcaption>
+    </figure>
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2993.jpeg" alt="Установка бетонных колец" loading="lazy"></button>
+      <figcaption>Установка бетонных колец</figcaption>
+    </figure>
+    <figure class="card" data-category="crane">
+      <button type="button"><img src="IMG_2983.jpeg" alt="Установка бетонных колец" loading="lazy"></button>
+      <figcaption>Установка бетонных колец</figcaption>
+    </figure>
+
+    <!-- ===== ЭВАКУАТОР ===== -->
+    <figure class="card" data-category="tow">
+      <button type="button"><img src="IMG_2853.jpeg" alt="Эвакуация автомобиля, Гродно" loading="lazy"></button>
+      <figcaption>Эвакуация автомобиля, Гродно</figcaption>
+    </figure>
+    <figure class="card" data-category="tow">
+      <button type="button"><img src="IMG_2849.jpeg" alt="Эвакуация после поломки на трассе" loading="lazy"></button>
+      <figcaption>Эвакуация после поломки на трассе</figcaption>
+    </figure>
+    <figure class="card" data-category="tow">
+      <button type="button"><img src="IMG_2873.jpeg" alt="Перевозка автомобиля в автосервис" loading="lazy"></button>
+      <figcaption>Перевозка автомобиля в автосервис</figcaption>
+    </figure>
+    <figure class="card" data-category="tow">
+      <button type="button"><img src="IMG_2872.jpeg" alt="Эвакуация машины после ДТП" loading="lazy"></button>
+      <figcaption>Эвакуация машины после ДТП</figcaption>
+    </figure>
+    <figure class="card" data-category="tow">
+      <button type="button"><img src="IMG_2871.jpeg" alt="Ночной выезд эвакуатора, 24/7" loading="lazy"></button>
+      <figcaption>Ночной выезд эвакуатора, 24/7</figcaption>
+    </figure>
+
+  </section>
+</main>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="container">
+    <h2>Нужна техника на ваш объект?</h2>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="tel:+375295050499">Позвонить</a>
+      <a class="btn btn-outline" href="https://t.me/matsey1986" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-outline" href="viber://chat?number=%2B375295050499">Viber</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p><strong>АрендаЗемлекоп</strong> — спецтехника, земляные работы и эвакуатор 24/7</p>
+    <p>Гродно и Гродненский район</p>
+    <p><a href="tel:+375295050499">+375 (29) 505-04-99</a></p>
+    <p>© <span id="year">2026</span> АрендаЗемлекоп</p>
+  </div>
+</footer>
+
+<!-- ===== Лайтбокс ===== -->
+<dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
+  <button type="button" class="lb-btn lb-close" aria-label="Закрыть">×</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Предыдущее фото">‹</button>
+  <img id="lbImg" alt="" loading="lazy">
+  <p id="lbCaption"></p>
+  <small id="lbCounter"></small>
+  <button type="button" class="lb-btn lb-next" aria-label="Следующее фото">›</button>
+</dialog>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var filters = document.querySelectorAll('.filter');
+  var timer;
+
+  /* ----- Фильтры ----- */
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.dataset.filter;
+      filters.forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
+      });
+      clearTimeout(timer);
+      cards.forEach(function (c) { c.classList.add('fade'); });
+      timer = setTimeout(function () {
+        cards.forEach(function (c) {
+          c.classList.toggle('hidden', type !== 'all' && c.dataset.category !== type);
+        });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            cards.forEach(function (c) { c.classList.remove('fade'); });
+          });
+        });
+      }, 250);
+    });
+  });
+
+  /* ----- Лайтбокс: листает только фото выбранной категории ----- */
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lbImg');
+  var caption = document.getElementById('lbCaption');
+  var counter = document.getElementById('lbCounter');
+  var list = [];
+  var index = 0;
+
+  function show(i) {
+    index = (i + list.length) % list.length;
+    var photo = list[index].querySelector('img');
+    img.src = photo.getAttribute('src');
+    img.alt = photo.alt;
+    caption.textContent = list[index].querySelector('figcaption').textContent;
+    counter.textContent = (index + 1) + ' / ' + list.length;
+  }
+
+  cards.forEach(function (card) {
+    card.querySelector('button').addEventListener('click', function () {
+      list = cards.filter(function (c) { return !c.classList.contains('hidden'); });
+      show(list.indexOf(card));
+      box.showModal();
+      document.body.classList.add('no-scroll');
+    });
+  });
+
+  box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(index - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(index + 1); });
+  box.addEventListener('close', function () { document.body.classList.remove('no-scroll'); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  /* Свайпы на телефоне */
+  var startX = null;
+  box.addEventListener('touchstart', function (e) {
+    startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+  }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
