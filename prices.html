@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цены — АрендаЗемлекоп, Гродно</title>
+<meta name="description" content="Цены на аренду мини-экскаватора, мини-погрузчика, самосвала и эвакуатора в Гродно и районе. Онлайн-калькулятор.">
+<style>
+  :root{--graphite:#1E2022;--light:#F8F9FA;--accent:#F59E0B;--accent-dark:#D97706;--muted:#5F6368;--white:#fff;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--light);color:var(--graphite);line-height:1.5}
+  body.no-scroll{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  .container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  [hidden]{display:none!important}
+
+  /* Кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:10px;border:2px solid var(--accent);background:transparent;font:700 1rem var(--font);cursor:pointer;transition:background .2s,color .2s}
+  .btn-primary{background:var(--accent);color:var(--graphite)}
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn-outline{color:var(--white)}
+  .btn-outline:hover{background:var(--accent);color:var(--graphite)}
+
+  /* Шапка */
+  .header{position:sticky;top:0;z-index:100;background:var(--graphite);color:var(--white)}
+  .header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:12px;padding-bottom:12px}
+  .logo{font-weight:800;font-size:1.25rem}
+  .logo span{color:var(--accent)}
+  .nav{display:flex;gap:20px}
+  .nav a{padding:6px 0;font-weight:600;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--accent)}
+  .nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .header-phone{display:none;font-weight:700;color:var(--accent)}
+  @media (min-width:768px){.header-phone{display:block}}
+
+  /* Секции */
+  .intro{text-align:center;padding-top:40px;padding-bottom:24px}
+  .intro h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.2;margin-bottom:12px}
+  .intro p{color:var(--muted);max-width:680px;margin:0 auto}
+  section.block{padding-bottom:48px}
+  h2{font-size:clamp(1.35rem,4vw,2rem);margin-bottom:20px;text-align:center}
+  .box{background:var(--white);border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .grid{display:grid;gap:16px}
+  @media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:992px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+  /* Калькулятор */
+  .calc{display:grid;gap:16px}
+  @media (min-width:900px){.calc{grid-template-columns:2fr 1fr;align-items:start}.total{position:sticky;top:90px}}
+  fieldset{border:0;margin-bottom:20px;min-width:0}
+  legend{font-weight:700;margin-bottom:10px}
+  .options{display:flex;flex-wrap:wrap;gap:8px}
+  .options label{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border:2px solid #D5D8DC;border-radius:10px;cursor:pointer;flex:1 1 200px}
+  .options label:has(input:checked){border-color:var(--accent);background:#FEF3E0}
+  .options label:has(input:disabled){opacity:.4;cursor:default}
+  input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+  input[type=number],input[type=tel],input[type=text],textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #D5D8DC;border-radius:10px;font:1rem var(--font)}
+  input[type=range]{width:100%;height:40px;accent-color:var(--accent)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .preset{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--graphite);background:transparent;color:var(--graphite);font:600 .95rem var(--font);cursor:pointer;flex:1 1 auto}
+  .preset.active{background:var(--accent);border-color:var(--accent)}
+  .note{color:var(--muted);font-size:.9rem;margin-top:8px}
+  .total{background:var(--graphite);color:var(--white);text-align:center}
+  .sum{font-size:2.5rem;font-weight:800;color:var(--accent)}
+  .total ul{list-style:none;text-align:left;margin:12px 0 16px;font-size:.95rem;color:#D5D8DC}
+  .total .btn{width:100%}
+
+  /* Прайс и условия */
+  .price-card{display:flex;flex-direction:column;gap:10px}
+  .price-card h3{font-size:1.15rem}
+  .price-card table{width:100%;border-collapse:collapse}
+  .price-card td{padding:6px 0;border-bottom:1px solid #E5E7EB}
+  .price-card td:last-child{text-align:right;font-weight:700}
+  .price-card ul{padding-left:18px;color:var(--muted);font-size:.95rem}
+  .icon{font-size:2rem;margin-bottom:8px}
+
+  /* Вопросы */
+  .faq{max-width:800px;margin:0 auto;display:grid;gap:10px}
+  .faq .box{padding:0}
+  .faq button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:14px 16px;border:0;background:none;color:var(--graphite);font:700 1rem var(--font);text-align:left;cursor:pointer}
+  .faq button::after{content:"+";font-size:1.5rem;color:var(--accent-dark)}
+  .faq button[aria-expanded=true]::after{content:"−"}
+  .faq p{padding:0 16px 16px;color:var(--muted)}
+
+  /* CTA и подвал */
+  .cta{background:var(--graphite);color:var(--white);text-align:center;padding:48px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .cta h2{margin-bottom:24px}
+  .cta-buttons{display:flex;flex-direction:column;gap:12px}
+  @media (min-width:600px){.cta-buttons{flex-direction:row;justify-content:center}}
+  .footer{background:var(--graphite);color:#B8BCC2;text-align:center;padding:28px 0;font-size:.9rem}
+  .footer strong{color:var(--white)}
+  .footer a{color:var(--accent);font-weight:600}
+
+  /* Окно заявки */
+  dialog{margin:auto;width:calc(100% - 24px);max-width:460px;max-height:92vh;border:0;border-radius:14px;padding:20px;color:var(--graphite)}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  dialog h2{font-size:1.3rem;margin-bottom:12px}
+  dialog label{display:block;font-weight:600;margin-bottom:10px}
+  dialog textarea{min-height:170px;font-size:.9rem;margin-bottom:12px}
+  .send{display:grid;gap:8px}
+  .send .btn{color:var(--graphite)}
+  .error{color:#B91C1C;font-weight:600;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a class="logo" href="index.html">Аренда<span>Землекоп</span></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="gallery.html">Наши работы</a>
+      <a href="prices.html" class="active" aria-current="page">Цены</a>
+    </nav>
+    <a class="header-phone" href="tel:+375295050499">+375 (29) 505-04-99</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h1>Цены на аренду спецтехники и земляные работы</h1>
+    <p>Прозрачный расчёт для физических и юридических лиц, наличный и безналичный расчёт. Топливо и работа опытного оператора уже включены в стоимость.</p>
+  </div>
+
+  <section class="block">
+    <h2>Калькулятор стоимости</h2>
+    <div class="calc">
+      <form class="box" id="calc" onsubmit="return false">
+        <fieldset>
+          <legend>1. Техника</legend>
+          <div class="options" id="machines"></div>
+        </fieldset>
+        <fieldset id="toolsBlock">
+          <legend>2. Навесное оборудование</legend>
+          <div class="options" id="tools"></div>
+        </fieldset>
+        <fieldset id="timeBlock">
+          <legend>3. Время аренды</legend>
+          <div class="presets">
+            <button type="button" class="preset" data-hours="min">Минимальный заказ</button>
+            <button type="button" class="preset" data-hours="4">Полсмены (4 ч)</button>
+            <button type="button" class="preset" data-hours="8">Смена (8 ч)</button>
+          </div>
+          <label for="hours">Количество часов</label>
+          <input type="number" id="hours" min="2" max="80" step="1" value="4" inputmode="numeric">
+          <input type="range" id="range" min="3" max="80" step="1" value="4" aria-label="Часы аренды">
+          <p class="note" id="minNote"></p>
+        </fieldset>
+        <fieldset>
+          <legend>4. Место работы</legend>
+          <div class="options">
+            <label><input type="radio" name="place" value="city" checked> В черте Гродно</label>
+            <label><input type="radio" name="place" value="out"> За городом</label>
+          </div>
+          <div id="kmBlock" hidden>
+            <p class="note"><label for="km">Расстояние от города, км </label></p>
+            <input type="number" id="km" min="0" max="300" value="10" inputmode="numeric">
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="box total" aria-live="polite">
+        <p>Ориентировочная стоимость</p>
+        <p class="sum" id="sum">0 BYN</p>
+        <ul id="details"></ul>
+        <button type="button" class="btn btn-primary" id="order">Заказать по этому расчёту</button>
+        <p class="note" style="color:#B8BCC2">Точную цену подтверждаем по телефону после обсуждения задачи.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Прайс-лист</h2>
+    <div class="grid" id="priceList"></div>
+  </section>
+
+  <section class="block">
+    <h2>Условия аренды и оплаты</h2>
+    <div class="grid">
+      <div class="box"><div class="icon" aria-hidden="true">⏱️</div><h3>Минимальный заказ</h3><p>Мини-экскаватор от 3 часов, кран-манипулятор от 2 часов. Согласуйте адрес и время заранее и обеспечьте подъезд для техники.</p></div>
+      <div class="box"><div class="icon" aria-hidden="true">💳</div><h3>Оплата</h3><p>Физлицам и организациям: наличный расчёт, безналичный с НДС или без НДС.</p></div>
+      <div class="box"><div class="icon" aria-hidden="true">📉</div><h3>Скидка за объём</h3><p>При заказе от 3 смен (24 часа) скидку рассчитаем индивидуально.</p></div>
+      <div class="box"><div class="icon" aria-hidden="true">🤝</div><h3>Комплексный заказ</h3><p>Например, мини-экскаватор и мини-погрузчик вместе: скидку рассчитаем индивидуально.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <div class="box"><button type="button" aria-expanded="false">Включено ли топливо и работа машиниста в цену?</button><p hidden>Да, топливо и работа оператора входят в стоимость часа и смены. Доставка за город и некоторое навесное оборудование оплачиваются отдельно.</p></div>
+      <div class="box"><button type="button" aria-expanded="false">Как быстро техника может приехать на объект?</button><p hidden>Срок зависит от загрузки техники и расстояния. Позвоните, и мы назовём ближайшее свободное время. Эвакуатор работает круглосуточно.</p></div>
+      <div class="box"><button type="button" aria-expanded="false">Что делать, если на участке сложный грунт или корни?</button><p hidden>Сообщите об этом заранее и по возможности пришлите фото. Подберём оборудование, например гидромолот. Работа в сложных условиях может занять больше времени.</p></div>
+      <div class="box"><button type="button" aria-expanded="false">Как рассчитывается доставка за город?</button><p hidden>Для кран-манипулятора: минимальный заказ плюс от 3 BYN за километр. Для остальной техники стоимость доставки за город уточняйте по телефону.</p></div>
+      <div class="box"><button type="button" aria-expanded="false">Нужно ли готовить участок перед работой?</button><p hidden>Обеспечьте проезд и заранее укажите, где проходят кабели, трубы и другие подземные коммуникации.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="cta">
+  <div class="container">
+    <h2>Нужна техника на ваш объект?</h2>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="tel:+375295050499">Позвонить</a>
+      <a class="btn btn-outline" href="https://t.me/matsey1986" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-outline" href="viber://chat?number=%2B375295050499">Viber</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong>АрендаЗемлекоп</strong> — спецтехника, земляные работы и эвакуатор 24/7</p>
+    <p>Гродно и Гродненский район</p>
+    <p><a href="tel:+375295050499">+375 (29) 505-04-99</a></p>
+    <p>© <span id="year">2026</span> АрендаЗемлекоп</p>
+  </div>
+</footer>
+
+<dialog id="modal">
+  <h2>Ваша заявка</h2>
+  <label>Ваш телефон
+    <input type="tel" id="phone" placeholder="+375 (__) ___-__-__" autocomplete="tel">
+  </label>
+  <textarea id="message" readonly aria-label="Текст заявки"></textarea>
+  <p class="error" id="status" role="status"></p>
+  <div class="send">
+    <button type="button" class="btn btn-primary" data-send="telegram">Отправить в Telegram</button>
+    <button type="button" class="btn" data-send="viber">Скопировать и открыть Viber</button>
+    <button type="button" class="btn" id="close">Закрыть</button>
+  </div>
+</dialog>
+
+<script>
+/* =================================================================
+   ЦЕНЫ В BYN (взяты из index.html) — МЕНЯЙТЕ ЗДЕСЬ
+   Калькулятор и прайс-лист обновятся сами. Нет цены = «по запросу».
+   hour: 1 час, min: мин. часов, delivery: доставка по Гродно,
+   base: стоимость мин. заказа, km: за 1 км за городом
+   ================================================================= */
+var MACHINES = {
+  excavator: {name:'Мини-экскаватор (IHI, CAT, SANY)', hour:70, min:3, delivery:70, tools:['std','narrow','plan','hammer','auger'],
+    works:['Копка траншей и фундаментов (ковши 26–130 см)','Котлованы под септик','Планировка участка','Корчевание пней']},
+  loader: {name:'Мини-погрузчик', tools:['std','hammer','auger'],
+    works:['Погрузка и перемещение материалов','Планировка участка','Уборка территории']},
+  crane: {name:'Кран-манипулятор', hour:70, min:2, base:200, km:3, tools:[],
+    works:['Погрузка и разгрузка стройматериалов','Перевозка грузов до 8 т','Стрела до 4 т, высота до 7 м']},
+  hydro: {name:'Грузовик с гидробортом и манипулятором', tools:[],
+    works:['Перевозка и погрузка','Гидроборт до 2,5 т','Манипулятор до 800 кг']},
+  truck: {name:'Самосвал / вывоз грунта', tools:[],
+    works:['Вывоз грунта','Вывоз строительного мусора']},
+  tow: {name:'Доставка техники (эвакуатор/трал)', noTime:true, tools:[],
+    works:['Эвакуация автомобилей и мотоциклов','Перевозка коммерческого транспорта','Круглосуточно, 24/7']}
+};
+
+var TOOLS = {
+  std:    {name:'Стандартный ковш'},
+  narrow: {name:'Узкий траншейный ковш'},
+  plan:   {name:'Планировочный ковш'},
+  hammer: {name:'Гидромолот', ask:true},   // ask = цена по запросу
+  auger:  {name:'Ямобур (шнек)', ask:true}
+};
+
+/* ===== Логика ===== */
+function $(id){ return document.getElementById(id); }
+function money(n){ return Math.round(n).toLocaleString('ru-RU') + ' BYN'; }
+var form = $('calc'), hoursInput = $('hours'), range = $('range'), modal = $('modal');
+var summary = [], total = 0;
+
+Object.keys(MACHINES).forEach(function(key, i){
+  var m = MACHINES[key];
+  $('machines').insertAdjacentHTML('beforeend',
+    '<label><input type="radio" name="machine" value="' + key + '"' + (i ? '' : ' checked') + '> ' + m.name + '</label>');
+  var rows = [['Стоимость','по запросу']];
+  if (m.hour) {
+    var shift = m.base ? m.base + (8 - m.min) * m.hour : 8 * m.hour;
+    rows = [['1 час', 'от ' + money(m.hour)], ['Смена (8 ч)', 'от ' + money(shift)], ['Мин. заказ', m.min + ' ч']];
+    if (m.delivery) rows.push(['Доставка по Гродно', 'от ' + money(m.delivery)], ['Мин. заказ с доставкой', 'от ' + money(m.min * m.hour + m.delivery)]);
+    if (m.base) rows.push(['Мин. заказ по городу', 'от ' + money(m.base)], ['За городом, 1 км', 'от ' + money(m.km)]);
+  }
+  rows = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+  $('priceList').insertAdjacentHTML('beforeend',
+    '<article class="box price-card"><h3>' + m.name + '</h3><table>' + rows + '</table><ul><li>' + m.works.join('</li><li>') + '</li></ul></article>');
+});
+
+Object.keys(TOOLS).forEach(function(key){
+  var t = TOOLS[key];
+  $('tools').insertAdjacentHTML('beforeend',
+    '<label><input type="checkbox" name="tool" value="' + key + '"' + (key === 'std' ? ' checked' : '') + '> ' + t.name +
+    (t.ask ? ' (по запросу)' : '') + '</label>');
+});
+
+function calculate(){
+  var m = MACHINES[form.querySelector('[name=machine]:checked').value];
+  var out = form.querySelector('[name=place]:checked').value === 'out';
+  var km = out ? Math.max(0, Number($('km').value) || 0) : 0;
+  summary = ['Техника: ' + m.name];
+  var extra = [];   // то, что не входит в сумму
+
+  $('toolsBlock').hidden = !m.tools.length;
+  $('timeBlock').hidden = !!m.noTime;
+  $('kmBlock').hidden = !out;
+  form.querySelectorAll('[name=tool]').forEach(function(c){
+    c.disabled = m.tools.indexOf(c.value) < 0;
+    if (c.disabled) c.checked = false;
+  });
+
+  var names = [];
+  form.querySelectorAll('[name=tool]:checked').forEach(function(c){
+    names.push(TOOLS[c.value].name);
+    if (TOOLS[c.value].ask) extra.push(TOOLS[c.value].name.toLowerCase());
+  });
+  if (names.length) summary.push('Оборудование: ' + names.join(', '));
+
+  var min = m.min || 3;
+  var h = Math.min(80, Math.max(min, Math.round(Number(hoursInput.value) || min)));
+  if (!m.noTime) {
+    summary.push('Время: ' + h + ' ч');
+    range.min = hoursInput.min = min;
+    range.value = h;
+    $('minNote').textContent = m.min ? 'Минимальный заказ: ' + m.min + ' ч' : 'Минимальный заказ уточняйте по телефону';
+    document.querySelectorAll('.preset').forEach(function(b){
+      var v = b.dataset.hours === 'min' ? min : Number(b.dataset.hours);
+      b.classList.toggle('active', v === h);
+    });
+  }
+  summary.push(out ? 'За городом: ' + km + ' км' : 'В черте Гродно');
+
+  total = null;   // null = цена по запросу
+  if (m.hour) {
+    total = m.base ? m.base + (h - m.min) * m.hour : h * m.hour + m.delivery;
+    if (m.delivery) summary.push('Включая доставку по Гродно: ' + money(m.delivery));
+    if (out && m.km) { total += km * m.km; summary.push('Километраж: ' + money(km * m.km)); }
+    if (out && !m.km) extra.push('доставка за город');
+    if (h >= 24) summary.push('От 3 смен: возможна скидка');
+  }
+  if (total !== null && extra.length) summary.push('Дополнительно по запросу: ' + extra.join(', '));
+  $('sum').textContent = priceText();
+  $('details').innerHTML = summary.map(function(s){ return '<li>• ' + s + '</li>'; }).join('');
+}
+function priceText(){ return total === null ? 'По запросу' : 'от ' + money(total); }
+
+form.addEventListener('input', function(e){
+  if (e.target === range) hoursInput.value = range.value;
+  /* пока клиент набирает часы, поле не переписываем */
+  calculate();
+});
+hoursInput.addEventListener('change', function(){ hoursInput.value = range.value; });
+document.querySelectorAll('.preset').forEach(function(b){
+  b.addEventListener('click', function(){
+    var m = MACHINES[form.querySelector('[name=machine]:checked').value];
+    hoursInput.value = b.dataset.hours === 'min' ? (m.min || 3) : b.dataset.hours;
+    calculate();
+  });
+});
+
+/* ===== Окно заявки ===== */
+function buildMessage(){
+  $('message').value = 'Здравствуйте! Хочу заказать технику.\n' + summary.join('\n') +
+    '\nИтого по калькулятору: ' + priceText() + '\nМой телефон: ' + $('phone').value.trim();
+}
+$('order').addEventListener('click', function(){
+  $('status').textContent = '';
+  buildMessage();
+  modal.showModal();
+  document.body.classList.add('no-scroll');
+});
+$('phone').addEventListener('input', buildMessage);
+$('close').addEventListener('click', function(){ modal.close(); });
+modal.addEventListener('close', function(){ document.body.classList.remove('no-scroll'); });
+
+function copyText(){
+  var area = $('message');
+  if (navigator.clipboard) navigator.clipboard.writeText(area.value).catch(function(){});
+  else { area.select(); document.execCommand('copy'); }
+}
+document.querySelectorAll('[data-send]').forEach(function(b){
+  b.addEventListener('click', function(){
+    if ($('phone').value.replace(/\D/g, '').length < 9) {
+      $('status').textContent = 'Введите номер телефона полностью.';
+      $('phone').focus();
+      return;
+    }
+    buildMessage();
+    copyText();
+    $('status').textContent = 'Текст скопирован. Вставьте его в чат, если он не появился сам, и нажмите «Отправить».';
+    location.href = b.dataset.send === 'telegram'
+      ? 'https://t.me/matsey1986?text=' + encodeURIComponent($('message').value)
+      : 'viber://chat?number=%2B375295050499';
+  });
+});
+
+/* ===== Вопросы-аккордеон ===== */
+document.querySelectorAll('.faq button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', !open);
+    b.nextElementSibling.hidden = open;
+  });
+});
+
+$('year').textContent = new Date().getFullYear();
+calculate();
+</script>
+</body>
+</html>
